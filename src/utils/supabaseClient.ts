@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 type Waiter = () => void;
 
@@ -40,8 +40,16 @@ const localProcessLock = async <R>(
   }
 };
 
-export const supabase = createClient(supabaseUrl, supabaseKey, {
-  auth: {
-    lock: localProcessLock,
-  },
-});
+// Defer configuration errors until a Supabase feature is used, so the rest of
+// the site can still render when local environment variables are missing.
+export const supabase = supabaseUrl && supabaseKey
+  ? createClient(supabaseUrl, supabaseKey, {
+      auth: { lock: localProcessLock },
+    })
+  : new Proxy({} as ReturnType<typeof createClient>, {
+      get() {
+        throw new Error(
+          'Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local.'
+        );
+      },
+    });
