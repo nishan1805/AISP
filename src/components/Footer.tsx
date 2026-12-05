@@ -7,6 +7,7 @@ import { FaLocationDot } from "react-icons/fa6";
 import Image from "next/image";
 import Link from "next/link";
 import { getCurrentYear } from "@/utils/academicYear";
+import VisitorCounter from "./VisitorCounter";
 
 
 const Footer: React.FC = () => {
@@ -149,12 +150,13 @@ const Footer: React.FC = () => {
         </div>
 
         {/* Footer Bottom */}
-        <div className="md:flex md:justify-between border-t-2 border-[#6566A8]  w-full max-w-[1440px] mt-6 pt-4 text-center text-white text-sm">
-          <p>
+        <div className="grid gap-1 md:grid-cols-3 md:items-center md:gap-4 border-t-2 border-[#6566A8] w-full max-w-[1440px] mt-6 pt-4 text-center text-white text-sm">
+          <p className="md:text-left">
             Copyright © {getCurrentYear()} Achievers International School. All rights
             reserved.
           </p>
-          <p className="mt-1">Powered By Achievers International School</p>
+          <VisitorCounter />
+          <p className="md:col-start-3 md:text-right">Powered By Achievers International School</p>
         </div>
       </div>
     </footer>
