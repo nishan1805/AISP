@@ -8,6 +8,7 @@ export enum Tables {
   Jobs = "jobs",
   JobApplications = "job_applications",
   UsersRoles = "users_roles",
+  VisitorStats = "visitor_stats",
 }
 
 export default Tables;

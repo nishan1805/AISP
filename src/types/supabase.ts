@@ -100,3 +100,9 @@ export interface FacultyStaff {
   created_at: string;
   updated_at: string;
 }
+
+export interface VisitorStats {
+  id: number;
+  count: number;
+  updated_at: string;
+}
